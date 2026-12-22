@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+public/images/_opt/
+src/data/gorsel-olculeri.json
+.DS_Store

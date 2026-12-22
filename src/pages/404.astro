@@ -1,0 +1,13 @@
+---
+import { yol } from '../yol';
+import Sayfa from '../layouts/Sayfa.astro';
+---
+<Sayfa baslik="Sayfa bulunamadı" dizinleme={false}>
+  <div class="kap bolum">
+    <h1>Bu sayfayı bulamadık.</h1>
+    <p class="giris">Bağlantı değişmiş ya da sayfa kaldırılmış olabilir.</p>
+    <a class="dugme" href={yol("/")}>Ana sayfaya dönün</a>
+    <a class="bag" href={yol("/projelerimiz/")}>Projelerimize göz atın</a>
+  </div>
+</Sayfa>
+<style>.kap { min-height: 60vh; } .giris { margin-block: 1.25rem 2rem; } .bag { margin-left: 1.5rem; }</style>

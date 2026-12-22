@@ -1,0 +1,43 @@
+---
+import { yol } from '../../yol';
+import Sayfa from '../../layouts/Sayfa.astro';
+import Gorsel from '../../components/Gorsel.astro';
+import Cagri from '../../components/Cagri.astro';
+import { hizmetler } from '../../data/hizmetler';
+import { gorseller } from '../../data/gorseller';
+---
+<Sayfa baslik="Hizmetlerimiz" aciklama="Özel tasarım mobilya, dolap ve depolama, mutfak ve iç mekân ahşap uygulamaları, ahşap yenileme ve klasik ahşap işçiliği." paylasim={gorseller.hasirGardirop}>
+  <div class="sayfa-bas"><div class="kap">
+    <h1>Mekânınıza göre düşünülen ahşap işleri.</h1>
+    <p class="giris">Tek bir konsoldan bütün bir mutfağa kadar; her iş ölçü, ihtiyaç ve malzeme üzerine bir sohbetle başlar.</p>
+  </div></div>
+  <div class="kap liste">
+    {hizmetler.map((h, i) => (
+      <article>
+        <a href={yol(`/hizmetlerimiz/${h.slug}/`)} tabindex="-1" aria-hidden="true"><Gorsel gorsel={h.gorsel} dekoratif oncelikli={i === 0} sizes="(min-width: 56rem) 55vw, 100vw" class="foto" /></a>
+        <div>
+          <h2><a href={yol(`/hizmetlerimiz/${h.slug}/`)}>{h.ad}</a></h2>
+          <p>{h.ozet}</p>
+          <ul>{h.ornekler.slice(0, 4).map((o) => <li>{o}</li>)}</ul>
+          <a class="bag" href={yol(`/hizmetlerimiz/${h.slug}/`)} aria-label={`${h.ad}: ayrıntılı bilgi`}>Ayrıntılı bilgi</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <Cagri />
+</Sayfa>
+<style>
+  .liste { display: grid; gap: clamp(3.5rem, 8vw, 8rem); padding-bottom: var(--bolum); }
+  article { display: grid; gap: 1.5rem; }
+  .liste :global(.foto) { aspect-ratio: 4 / 3; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; text-decoration-color: var(--mese); }
+  p { margin-top: 1rem; font-size: var(--t-giris); line-height: 1.6; max-width: 32rem; }
+  ul { margin-block: 1.4rem 1.1rem; max-width: 30rem; color: var(--toprak); }
+  li { padding-block: .5rem; border-top: 1px solid var(--cizgi); }
+  @media (min-width: 56rem) {
+    article { grid-template-columns: 7fr 5fr; column-gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+    article:nth-child(even) { grid-template-columns: 5fr 7fr; }
+    article:nth-child(even) > a { order: 2; }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import { yol } from '../yol';
+import type { Gorsel } from '../data/gorseller';
+import olculer from '../data/gorsel-olculeri.json';
+
+interface Props { gorsel: Gorsel; sizes?: string; oncelikli?: boolean; oran?: string; class?: string; dekoratif?: boolean }
+const { gorsel, sizes = '100vw', oncelikli = false, oran, class: sinif, dekoratif = false } = Astro.props;
+const o = (olculer as Record<string, { width: number; height: number; widths: number[] }>)[gorsel.src];
+if (!o) throw new Error(`Görsel bulunamadı: public${gorsel.src} (dosya adını ve src/data/gorseller.ts dosyasını kontrol edin)`);
+const opt = (g: number) => yol(gorsel.src).replace('/images/', '/images/_opt/') + `-${g}.webp`;
+const orta = o.widths.find((g) => g >= 1200) ?? o.widths.at(-1)!;
+---
+<div class:list={['gorsel', sinif]} style={oran && `aspect-ratio:${oran}`}>
+  <img
+    src={opt(orta)}
+    srcset={o.widths.map((g) => `${opt(g)} ${g}w`).join(', ')}
+    sizes={sizes}
+    width={o.width}
+    height={o.height}
+    alt={dekoratif ? '' : gorsel.alt}
+    loading={oncelikli ? 'eager' : 'lazy'}
+    fetchpriority={oncelikli ? 'high' : undefined}
+    decoding="async"
+    style={gorsel.odak && `object-position:${gorsel.odak}`}
+  />
+</div>

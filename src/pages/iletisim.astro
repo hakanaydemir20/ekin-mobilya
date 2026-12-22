@@ -1,0 +1,103 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import Gorsel from '../components/Gorsel.astro';
+import IletisimBilgileri from '../components/IletisimBilgileri.astro';
+import { site } from '../data/site';
+import { hizmetler } from '../data/hizmetler';
+import { gorseller } from '../data/gorseller';
+---
+<Sayfa baslik="İletişim" aciklama="Mekânınız ve ihtiyacınız hakkında birkaç satır yazın; projenizi birlikte konuşalım.">
+  <div class="sayfa-bas"><div class="kap">
+    <h1>Projenizi konuşalım.</h1>
+    <p class="giris">Mekânınızı ve ihtiyacınızı kısaca anlatmanız yeterli. Kesin ölçü ya da hazır bir fikir beklemiyoruz.</p>
+  </div></div>
+
+  <div class="kap duzen">
+    <form id="form" data-adres={site.formAdresi ?? ''} novalidate>
+      <div class="alan"><label for="ad">Ad soyad</label><input id="ad" name="ad" autocomplete="name" required aria-describedby="ad-h" /><p class="hata" id="ad-h"></p></div>
+      <div class="cift">
+        <div class="alan"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" /></div>
+        <div class="alan"><label for="eposta">E-posta</label><input id="eposta" name="eposta" type="email" autocomplete="email" required aria-describedby="eposta-h" /><p class="hata" id="eposta-h"></p></div>
+      </div>
+      <div class="alan"><label for="konu">Ne yaptırmak istiyorsunuz?</label>
+        <select id="konu" name="konu">
+          <option value="">Henüz emin değilim</option>
+          {hizmetler.map((h) => <option value={h.slug}>{h.ad}</option>)}
+        </select>
+      </div>
+      <div class="alan"><label for="mesaj">Projeniz</label>
+        <textarea id="mesaj" name="mesaj" rows="6" required aria-describedby="mesaj-i mesaj-h"></textarea>
+        <p class="ipucu" id="mesaj-i">Mekân, yaklaşık ölçü ve düşündüğünüz zaman bize yardımcı olur.</p>
+        <p class="hata" id="mesaj-h"></p>
+      </div>
+      <button class="dugme" type="submit">Mesajı Gönder</button>
+      <p class="sonuc" role="status" tabindex="-1" hidden></p>
+    </form>
+
+    <aside>
+      <h2>İletişim bilgileri</h2>
+      <IletisimBilgileri tam />
+      <Gorsel gorsel={gorseller.meseTezgah} oran="4 / 3" sizes="(min-width: 56rem) 36vw, 100vw" class="kose" />
+    </aside>
+  </div>
+</Sayfa>
+<style>
+  .duzen { display: grid; gap: 4rem; padding-bottom: var(--bolum); }
+  form { display: grid; gap: 1.6rem; justify-items: start; align-content: start; }
+  .alan, .cift { width: 100%; }
+  .cift { display: grid; gap: 1.6rem var(--ara); }
+  label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .45rem; }
+  input, select, textarea { width: 100%; min-height: 3.25rem; padding: .8rem 1rem; background: #fffdf8; border: 1px solid #94866c; border-radius: var(--kose); }
+  textarea { resize: vertical; line-height: 1.6; display: block; }
+  select { appearance: none; padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23716653' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.1rem center; }
+  :is(input, select, textarea):focus-visible { outline-offset: 0; border-color: var(--orman); }
+  [aria-invalid='true'] { border-color: #8f3a22; }
+  .ipucu { font-size: var(--t-kucuk); color: var(--toprak); margin-top: .4rem; }
+  .hata { font-size: var(--t-kucuk); color: #8f3a22; font-weight: 600; margin-top: .35rem; }
+  .hata:empty { display: none; }
+  .sonuc { width: 100%; background: var(--keten); padding: 1.25rem 1.4rem; border-radius: var(--kose); }
+  aside h2 { font-size: var(--t-3); margin-bottom: 1.1rem; }
+  aside :global(.kose) { margin-top: 2rem; border-radius: var(--kose) var(--kose) var(--kose) var(--kose-buyuk); }
+  @media (min-width: 40rem) { .cift { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 60rem) { .duzen { grid-template-columns: 7fr 5fr; column-gap: clamp(3rem, 8vw, 8rem); } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form')!;
+  const sonuc = form.querySelector<HTMLElement>('.sonuc')!;
+  const dugme = form.querySelector<HTMLButtonElement>('button')!;
+  const konu = new URLSearchParams(location.search).get('konu');
+  const secim = form.querySelector<HTMLSelectElement>('#konu')!;
+  if (konu && [...secim.options].some((o) => o.value === konu)) secim.value = konu;
+
+  const denetle = (a: HTMLInputElement | HTMLTextAreaElement) => {
+    const bos = a.required && !a.value.trim();
+    const metin = bos
+      ? ({ ad: 'Adınızı yazın.', eposta: 'E-posta adresinizi yazın.', mesaj: 'Projenizi birkaç kelimeyle anlatın.' } as Record<string, string>)[a.id]
+      : a.validity.typeMismatch ? 'E-posta adresini kontrol edin (örnek: ad@alan.com).' : '';
+    a.setAttribute('aria-invalid', String(!!metin));
+    document.getElementById(`${a.id}-h`)!.textContent = metin;
+    return !metin;
+  };
+  const alanlar = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+  alanlar.forEach((a) => a.addEventListener('input', () => a.getAttribute('aria-invalid') === 'true' && denetle(a)));
+
+  const bildir = (m: string) => { sonuc.textContent = m; sonuc.hidden = false; sonuc.focus({ preventScroll: true }); sonuc.scrollIntoView({ block: 'nearest' }); };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    sonuc.hidden = true;
+    const hatali = alanlar.filter((a) => !denetle(a));
+    if (hatali.length) return hatali[0].focus();
+    const adres = form.dataset.adres;
+    if (!adres) return bildir('Bu form şu anda demo modundadır: mesajınız gönderilmedi ve kaydedilmedi. Yazdıklarınız formda duruyor.');
+    dugme.disabled = true;
+    try {
+      const y = await fetch(adres, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      if (!y.ok) throw new Error(String(y.status));
+      form.reset();
+      bildir('Mesajınız bize ulaştı. Teşekkür ederiz.');
+    } catch {
+      bildir('Mesajınız gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin; yazdıklarınız formda duruyor.');
+    } finally { dugme.disabled = false; }
+  });
+</script>

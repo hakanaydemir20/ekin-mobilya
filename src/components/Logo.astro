@@ -1,0 +1,18 @@
+---
+import { yol } from '../yol';
+import { site } from '../data/site';
+---
+<a href={yol("/")} class="logo" aria-label={`${site.ad}, ana sayfa`}>
+  <svg viewBox="0 0 24 34" aria-hidden="true" fill="currentColor">
+    <path d="M11.4 33V9h1.2v24z" />
+    <path d="M12 9C9.4 6.600 9.400 3 12 0c2.600 3 2.600 6.600 0 9z" />
+    <path d="M11.400 17C6.800 16.700 3.600 13.900 3 9.200c4.700.4 8 3.200 8.400 7.800zM12.600 17c4.600-.3 7.800-3.100 8.400-7.800-4.700.4-8 3.200-8.400 7.800z" />
+    <path d="M11.400 26C6.800 25.700 3.600 22.900 3 18.200c4.700.4 8 3.200 8.400 7.800zM12.600 26c4.600-.3 7.800-3.100 8.400-7.800-4.700.4-8 3.200-8.400 7.800z" />
+  </svg>
+  <span>Ekin <span>Mobilya</span></span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font: 500 1.6rem/1 var(--serif); letter-spacing: -.015em; white-space: nowrap; min-height: 2.75rem; }
+  svg { height: 2rem; width: auto; color: var(--logo-renk, var(--orman)); }
+  span span { font-weight: 400; }
+</style>

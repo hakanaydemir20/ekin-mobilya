@@ -1,0 +1,74 @@
+---
+import { yol } from '../../yol';
+import Sayfa from '../../layouts/Sayfa.astro';
+import Gorsel from '../../components/Gorsel.astro';
+import Cagri from '../../components/Cagri.astro';
+import { projeler } from '../../data/projeler';
+import { hizmetler } from '../../data/hizmetler';
+
+export const getStaticPaths = () =>
+  projeler.map((p, i) => ({ params: { slug: p.slug }, props: { p, sonraki: projeler[(i + 1) % projeler.length] } }));
+const { p, sonraki } = Astro.props;
+const hizmet = hizmetler.find((h) => h.slug === p.hizmet);
+---
+<Sayfa baslik={p.ad} aciklama={p.ozet} paylasim={p.kapak}>
+  <article>
+    <div class="sayfa-bas"><div class="kap">
+      <div>
+        <a class="bag geri" href={yol("/projelerimiz/")}>Projelerimiz</a>
+        <h1>{p.ad}</h1>
+      </div>
+      <p class="giris">{p.ozet}</p>
+    </div></div>
+    <div class="kap"><Gorsel gorsel={p.kapak} oncelikli sizes="(min-width: 90rem) 82rem, 100vw" class="kapak" /></div>
+
+    <div class="kap bilgi bolum">
+      <dl>
+        <div><dt>Kategori</dt><dd>{p.kategori}</dd></div>
+        {p.bilgiler.map((b) => <div><dt>{b.ad}</dt><dd>{b.deger}</dd></div>)}
+        {hizmet && <div><dt>Hizmet</dt><dd><a href={yol(`/hizmetlerimiz/${hizmet.slug}/`)}>{hizmet.ad}</a></dd></div>}
+      </dl>
+      <div class="metin">
+        {p.metin.map((m, i) => <p class:list={{ ilk: i === 0 }}>{m}</p>)}
+        {p.demo && <p class="demo-not demo">Bu sayfa bir demo çalışmadır. Fotoğraf üçüncü taraf bir ilham görselidir ve metin fotoğrafta görüneni anlatır; Ekin Mobilya’nın gerçek bir projesi değildir.</p>}
+      </div>
+    </div>
+
+    <div class:list={['kap galeri', { tek: p.galeri.length === 1 }]}>
+      {p.galeri.map((g) => <Gorsel gorsel={g} sizes={p.galeri.length === 1 ? '(min-width: 56rem) 70vw, 100vw' : '(min-width: 56rem) 50vw, 100vw'} />)}
+    </div>
+  </article>
+
+  <nav class="kap sonraki" aria-label="Sıradaki proje">
+    <a href={yol(`/projelerimiz/${sonraki.slug}/`)}>
+      <span>Sıradaki proje</span>
+      <strong>{sonraki.ad}</strong>
+      <Gorsel gorsel={sonraki.kapak} dekoratif oran="4 / 3" sizes="20rem" />
+    </a>
+  </nav>
+  <Cagri />
+</Sayfa>
+<style>
+  .geri { color: var(--toprak); margin-bottom: .75rem; }
+  article :global(.kapak) { height: clamp(20rem, 78vh, 54rem); border-radius: var(--kose) var(--kose) var(--kose-buyuk) var(--kose); }
+  .bilgi { display: grid; gap: 2.5rem var(--ara); }
+  dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: .85rem; border-top: 1px solid var(--cizgi); }
+  dt { color: var(--toprak); }
+  dd a { text-underline-offset: .3em; text-decoration-color: var(--mese); }
+  .ilk { font: 400 var(--t-3)/1.45 var(--serif); }
+  .demo { padding-top: 1.15rem; border-top: 1px solid var(--cizgi); }
+  .galeri { display: grid; gap: var(--ara); }
+  .sonraki { padding-block: var(--bolum); }
+  .sonraki a { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 24vw, 20rem); column-gap: 1.5rem; grid-template-rows: auto 1fr; row-gap: .6rem; text-decoration: none; border-top: 1px solid var(--cizgi); padding-top: 1.75rem; }
+  .sonraki span { color: var(--toprak); }
+  .sonraki strong { grid-column: 1; font: 400 var(--t-2)/1.1 var(--serif); letter-spacing: -.018em; }
+  .sonraki a :global(.gorsel) { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+  @media (min-width: 56rem) {
+    .bilgi { grid-template-columns: 5fr 7fr; }
+    .bilgi dl { max-width: 28rem; }
+    .galeri { grid-template-columns: 5fr 7fr; }
+    .galeri :global(.gorsel) { height: 38rem; }
+    .galeri.tek { grid-template-columns: 1fr; padding-left: calc(var(--kenar) + 16%); }
+    .galeri.tek :global(.gorsel) { height: auto; aspect-ratio: 16 / 9; }
+  }
+</style>

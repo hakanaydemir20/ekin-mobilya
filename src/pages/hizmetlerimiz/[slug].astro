@@ -1,0 +1,91 @@
+---
+import { yol } from '../../yol';
+import Sayfa from '../../layouts/Sayfa.astro';
+import Gorsel from '../../components/Gorsel.astro';
+import ProjeKarti from '../../components/ProjeKarti.astro';
+import Cagri from '../../components/Cagri.astro';
+import { hizmetler } from '../../data/hizmetler';
+import { projeler } from '../../data/projeler';
+
+export const getStaticPaths = () => hizmetler.map((h) => ({ params: { slug: h.slug }, props: { h } }));
+const { h } = Astro.props;
+const ilgili = projeler.filter((p) => p.hizmet === h.slug).slice(0, 2);
+const digerleri = hizmetler.filter((x) => x.slug !== h.slug);
+---
+<Sayfa baslik={h.ad} aciklama={h.ozet} paylasim={h.gorsel}>
+  <section class="bas">
+    <div class="yazi">
+      <a class="bag geri" href={yol("/hizmetlerimiz/")}>Hizmetlerimiz</a>
+      <h1>{h.ad}</h1>
+      <p class="giris">{h.ozet}</p>
+      <a class="dugme" href={yol(`/iletisim/?konu=${h.slug}`)}>Projenizi Anlatın</a>
+    </div>
+    <Gorsel gorsel={h.gorsel} oncelikli sizes="(min-width: 56rem) 55vw, 100vw" class="foto" />
+  </section>
+
+  <section class="bolum"><div class="kap ikili">
+    <h2>{h.giris}</h2>
+    <div class="metin">
+      {h.metin.map((m) => <p>{m}</p>)}
+    </div>
+  </div></section>
+
+  <section class="bolum keten"><div class="kap ayrinti">
+    <Gorsel gorsel={h.detay} oran="1" sizes="(min-width: 56rem) 40vw, 100vw" />
+    <div>
+      <h2>Nelere bakıyoruz?</h2>
+      <dl>{h.dusunulenler.map((d) => <div><dt>{d.baslik}</dt><dd>{d.metin}</dd></div>)}</dl>
+      <h2 class="ikinci">Örnek uygulamalar</h2>
+      <ul>{h.ornekler.map((o) => <li>{o}</li>)}</ul>
+    </div>
+  </div></section>
+
+  {ilgili.length > 0 && (
+    <section class="bolum"><div class="kap">
+      <h2>İlgili projeler</h2>
+      <div class="ilgili">{ilgili.map((p) => <ProjeKarti proje={p} oran="4 / 3" />)}</div>
+    </div></section>
+  )}
+
+  <nav class="bolum diger" aria-label="Diğer hizmetler"><div class="kap">
+    <h2>Diğer hizmetlerimiz</h2>
+    <ul>{digerleri.map((x) => <li><a href={yol(`/hizmetlerimiz/${x.slug}/`)}>{x.ad}</a></li>)}</ul>
+  </div></nav>
+  <Cagri />
+</Sayfa>
+<style>
+  .bas { display: grid; }
+  .yazi { padding: 2.5rem var(--kenar) 3rem; display: grid; gap: 1.25rem; align-content: end; justify-items: start; }
+  .geri { color: var(--toprak); }
+  .yazi .giris { max-width: 30rem; }
+  .yazi .dugme { margin-top: .5rem; }
+  .bas :global(.foto) { height: 56vw; min-height: 18rem; border-radius: 0 0 0 var(--kose-buyuk); }
+  .ikili { display: grid; gap: 1.5rem var(--ara); }
+  .keten { background: var(--keten); }
+  .ayrinti { display: grid; gap: 2.5rem; }
+  dl { margin-top: 1.25rem; }
+  dl div { padding-block: 1.1rem; border-top: 1px solid var(--cizgi); }
+  dt { font: 400 var(--t-3)/1.2 var(--serif); margin-bottom: .3rem; }
+  .ikinci { font-size: var(--t-3); margin-top: 1.75rem; }
+  .ayrinti ul { margin-top: .9rem; padding-left: 1.1rem; list-style: disc; }
+  .ayrinti li::marker { color: var(--orman); }
+  .ilgili { display: grid; gap: 2.5rem var(--ara); margin-top: 2rem; }
+  .diger { padding-top: 0; }
+  .bolum:has(+ .diger) { padding-bottom: clamp(3rem, 6vw, 6rem); }
+  .keten + .diger { padding-top: var(--bolum); }
+  .diger ul { margin-top: 1.5rem; }
+  .diger li { border-top: 1px solid var(--cizgi); }
+  .diger li a { display: block; padding-block: 1.05rem; font: 400 var(--t-3)/1.3 var(--serif); text-decoration: none; transition: color .2s, padding .35s; }
+  .diger li a:hover { color: var(--orman); padding-left: .75rem; }
+  @media (min-width: 56rem) {
+    .bas { grid-template-columns: 45% 1fr; min-height: min(calc(100svh - var(--baslik-y)), 48rem); }
+    .yazi { padding-block: 3rem clamp(3rem, 7vh, 5rem); padding-right: clamp(2rem, 5vw, 5rem); padding-left: max(var(--kenar), calc((100vw - var(--genislik)) / 2 + var(--kenar))); }
+    .bas :global(.foto) { height: 100%; position: relative; }
+    .bas :global(.foto img) { position: absolute; inset: 0; }
+    .ikili { grid-template-columns: 1fr 1fr; }
+    .ayrinti { grid-template-columns: 5fr 6fr; column-gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+    .ilgili { grid-template-columns: 1fr 1fr; }
+    .diger .kap { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--ara); }
+    .diger ul { margin-top: 0; }
+  }
+</style>

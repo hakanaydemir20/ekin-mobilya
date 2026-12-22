@@ -1,0 +1,51 @@
+---
+import Sayfa from '../../layouts/Sayfa.astro';
+import ProjeKarti from '../../components/ProjeKarti.astro';
+import Cagri from '../../components/Cagri.astro';
+import { projeler } from '../../data/projeler';
+const kategoriler = [...new Set(projeler.map((p) => p.kategori))];
+const oranlar = ['4 / 3', '3 / 4', '4 / 5', '5 / 4', '3 / 4', '4 / 3'];
+---
+<Sayfa baslik="Projelerimiz" aciklama="Mutfak, dolap, özel mobilya ve klasik ahşap işçiliğinden seçili çalışmalar." paylasim={projeler[0].kapak}>
+  <div class="sayfa-bas"><div class="kap">
+    <h1>Projelerimiz</h1>
+    {projeler.some((p) => p.demo) && <p class="giris">Buradaki çalışmalar, sitenin tasarım yönünü gösteren demo içeriklerdir. Ekin Mobilya’nın kendi projeleri fotoğraflandıkça yerlerini alacaktır.</p>}
+  </div></div>
+  <div class="kap">
+    <div class="suzgec" role="group" aria-label="Kategoriye göre süz" hidden>
+      <button type="button" data-k="" aria-pressed="true">Tümü</button>
+      {kategoriler.map((k) => <button type="button" data-k={k} aria-pressed="false">{k}</button>)}
+    </div>
+    <p class="gizli" role="status" id="sonuc"></p>
+    <ul class="izgara">
+      {projeler.map((p, i) => <li data-k={p.kategori}><ProjeKarti proje={p} oran={oranlar[i % oranlar.length]} seviye="h2" /></li>)}
+    </ul>
+  </div>
+  <Cagri />
+</Sayfa>
+<style>
+  .suzgec { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .suzgec[hidden] { display: none; }
+  .suzgec button { min-height: 2.75rem; background: none; border: 0; border-bottom: 1px solid transparent; padding: 0; color: var(--toprak); font-weight: 500; cursor: pointer; }
+  .suzgec button:hover { color: var(--komur); }
+  .suzgec button[aria-pressed='true'] { color: var(--komur); font-weight: 600; border-color: var(--orman); }
+  .izgara { display: grid; gap: 2.75rem; padding-bottom: var(--bolum); }
+  .izgara :global(h2) { font-size: var(--t-3); }
+  li[hidden] { display: none; }
+  @media (min-width: 48rem) {
+    .izgara { display: block; columns: 2; column-gap: clamp(1.5rem, 4vw, 4rem); }
+    li { break-inside: avoid; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  }
+</style>
+<script>
+  const kutu = document.querySelector<HTMLElement>('.suzgec')!;
+  const dugmeler = kutu.querySelectorAll<HTMLButtonElement>('button');
+  const ogeler = document.querySelectorAll<HTMLElement>('.izgara > li');
+  kutu.hidden = false;
+  dugmeler.forEach((d) => d.addEventListener('click', () => {
+    dugmeler.forEach((x) => x.setAttribute('aria-pressed', String(x === d)));
+    let n = 0;
+    ogeler.forEach((o) => { o.hidden = !!d.dataset.k && o.dataset.k !== d.dataset.k; if (!o.hidden) n++; });
+    document.getElementById('sonuc')!.textContent = `${n} proje gösteriliyor`;
+  }));
+</script>

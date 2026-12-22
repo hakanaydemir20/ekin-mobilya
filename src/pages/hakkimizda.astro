@@ -1,0 +1,57 @@
+---
+import Sayfa from '../layouts/Sayfa.astro';
+import Gorsel from '../components/Gorsel.astro';
+import Surec from '../components/Surec.astro';
+import Cagri from '../components/Cagri.astro';
+import { gorseller as g } from '../data/gorseller';
+const ilkeler = [
+  ['Mekâna göre', 'Hazır bir modeli odaya sığdırmak yerine odanın ölçüsünden, ışığından ve kullanımından yola çıkarız.'],
+  ['Malzemeye saygılı', 'Ahşabın damarını, rengini ve doğal farklılıklarını saklamaz, tasarımın parçası olarak kullanırız.'],
+  ['Detayda titiz', 'Kapak aralığı, kenar bitişi, çekmecenin kapanışı. Her gün dokunduğunuz yerlere en çok özeni gösteririz.'],
+  ['Açık iletişim', 'Neyin mümkün olduğunu, neyin olmadığını ve nedenini baştan konuşur, kararları birlikte veririz.'],
+];
+---
+<Sayfa baslik="Hakkımızda" aciklama="Ekin Mobilya; ihtiyaca ve mekâna göre özel üretim yapan, tasarım ile ahşap işçiliğini bir araya getiren bir mobilya atölyesidir." paylasim={g.olcuAlma}>
+  <div class="sayfa-bas"><div class="kap">
+    <h1>Doğadan ilham alır, ustalıkla yaşam alanlarına dönüştürür.</h1>
+    <p class="giris">Ekin Mobilya, seri üretim yapmayan bir mobilya atölyesidir. Her işi, yapılacağı mekân ve orada yaşayacak insanlar için ayrıca ele alır.</p>
+  </div></div>
+
+  <div class="genis"><Gorsel gorsel={g.olcuAlma} oncelikli sizes="100vw" class="kapak" /></div>
+
+  <section class="bolum"><div class="kap ikili">
+    <h2>Tasarım ve işçilik aynı masada.</h2>
+    <div class="metin">
+      <p class="giris">Bir mobilyanın iyi çizilmesi yetmez; nasıl kesileceği, nasıl birleşeceği ve yıllar içinde nasıl duracağı da düşünülmelidir.</p>
+      <p>Bu yüzden tasarımı üretimden ayrı bir aşama olarak görmüyoruz. Bir çizgiye karar verirken o çizginin ahşapta nasıl karşılık bulacağını da konuşuyoruz: damar hangi yöne akacak, kenar nasıl bitecek, kapak nereden tutulacak.</p>
+      <p>Sonuçta ortaya gösterişli değil, yerine yakışan işler çıkmasını istiyoruz. Bugün güncel duran, yıllar sonra da yormayan mobilyalar.</p>
+    </div>
+  </div></section>
+
+  <section class="ilkeler bolum"><div class="kap">
+    <Gorsel gorsel={g.rende} oran="4 / 5" sizes="(min-width: 56rem) 42vw, 100vw" class="yan" />
+    <div>
+      <h2>Bizi yönlendiren ilkeler</h2>
+      <dl>{ilkeler.map(([a, m]) => <div><dt>{a}</dt><dd>{m}</dd></div>)}</dl>
+    </div>
+  </div></section>
+
+  <Surec />
+  <Cagri />
+</Sayfa>
+<style>
+  .genis { padding-left: var(--kenar); }
+  .genis :global(.kapak) { height: clamp(18rem, 62vh, 44rem); border-radius: var(--kose) 0 0 var(--kose-buyuk); }
+  .ikili { display: grid; gap: 1.75rem var(--ara); }
+  .ilkeler { background: var(--keten); }
+  .ilkeler .kap { display: grid; gap: 2.5rem var(--ara); }
+  .ilkeler :global(.yan) { border-radius: var(--kose) var(--kose-buyuk) var(--kose) var(--kose); }
+  dl { margin-top: 1.75rem; }
+  dl div { padding-block: 1.35rem; border-top: 1px solid var(--cizgi); }
+  dt { font: 400 var(--t-3)/1.2 var(--serif); margin-bottom: .4rem; }
+  dd { max-width: 34rem; }
+  @media (min-width: 56rem) {
+    .ikili { grid-template-columns: 6fr 6fr; }
+    .ilkeler .kap { grid-template-columns: 5fr 6fr; justify-content: space-between; column-gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+  }
+</style>

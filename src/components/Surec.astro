@@ -1,0 +1,27 @@
+---
+const adimlar = [
+  ['Dinliyoruz', 'İhtiyaçları ve beklentileri anlıyoruz.'],
+  ['Tasarlıyoruz', 'Mekâna ve kullanım amacına uygun çözüm geliştiriyoruz.'],
+  ['Üretiyoruz', 'Malzeme ve üretim sürecini titizlikle yürütüyoruz.'],
+  ['Hayata geçiriyoruz', 'Son detayları tamamlayıp projeyi teslim ediyoruz.'],
+];
+---
+<section class="bolum" aria-labelledby="surec-b">
+  <div class="kap">
+    <h2 id="surec-b">Birlikte nasıl çalışırız?</h2>
+    <ol>
+      {adimlar.map(([ad, metin], i) => <li><span aria-hidden="true">{i + 1}</span><h3>{ad}</h3><p>{metin}</p></li>)}
+    </ol>
+  </div>
+</section>
+<style>
+  ol { display: grid; margin-top: clamp(1.75rem, 4vw, 3.5rem); }
+  li { display: grid; grid-template-columns: 3.5rem 1fr; padding-block: 1.4rem; border-top: 1px solid var(--cizgi); }
+  span { font: 300 2.6rem/1 var(--serif); color: var(--orman); grid-row: 1 / 3; }
+  p { color: var(--toprak); margin-top: .4rem; max-width: 22rem; }
+  @media (min-width: 56rem) {
+    ol { grid-template-columns: repeat(4, 1fr); column-gap: var(--ara); }
+    li { display: block; padding-top: 1.5rem; }
+    span { display: block; font-size: 4.25rem; margin-bottom: 2.25rem; }
+  }
+</style>

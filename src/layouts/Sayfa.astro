@@ -1,0 +1,44 @@
+---
+import { yol } from '../yol';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import { site } from '../data/site';
+import { gorseller, type Gorsel } from '../data/gorseller';
+import Baslik from '../components/Baslik.astro';
+import AltBilgi from '../components/AltBilgi.astro';
+
+interface Props { baslik?: string; aciklama?: string; paylasim?: Gorsel; dizinleme?: boolean }
+const { baslik, aciklama = site.aciklama, paylasim = gorseller.hero, dizinleme = true } = Astro.props;
+const tamBaslik = baslik ? `${baslik} | ${site.ad}` : `${site.ad} | Özel Tasarım Mobilya ve Ahşap Uygulamaları`;
+const mutlak = (y: string) => (Astro.site ? new URL(y, Astro.site).href : y);
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={aciklama} />
+    {!dizinleme && <meta name="robots" content="noindex" />}
+    {Astro.site && dizinleme && <link rel="canonical" href={mutlak(Astro.url.pathname)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content={site.ad} />
+    <meta property="og:title" content={tamBaslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:image" content={mutlak(yol(paylasim.src))} />
+    <meta property="og:image:alt" content={paylasim.alt} />
+    {Astro.site && <meta property="og:url" content={mutlak(Astro.url.pathname)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F5F2EA" />
+    <link rel="icon" href={yol("/favicon.svg")} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <Baslik />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <AltBilgi />
+  </body>
+</html>
+<style>main:focus { outline: none; }</style>

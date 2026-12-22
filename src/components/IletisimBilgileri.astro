@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+interface Props { tam?: boolean }
+const { tam = false } = Astro.props;
+const i = site.iletisim;
+const satirlar = [
+  { ad: 'Telefon', deger: i.telefon, href: i.telefon && `tel:${i.telefon.replace(/[^\d+]/g, '')}` },
+  { ad: 'WhatsApp', deger: i.whatsapp && 'WhatsApp’tan yazın', href: i.whatsapp && `https://wa.me/${i.whatsapp}`, sadeceTam: true },
+  { ad: 'E-posta', deger: i.eposta, href: i.eposta && `mailto:${i.eposta}` },
+  { ad: 'Adres', deger: i.adres, href: i.haritaUrl },
+  { ad: 'Çalışma saatleri', deger: i.calismaSaatleri, href: null, sadeceTam: true },
+].filter((s) => tam || !s.sadeceTam);
+---
+<dl class:list={{ tam }}>
+  {satirlar.map((s) => (
+    <div>
+      <dt>{s.ad}</dt>
+      <dd>{s.deger ? (s.href ? <a href={s.href}>{s.deger}</a> : s.deger) : <span class="yok">Bilgi eklenecek</span>}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  dl { display: grid; gap: .9rem; }
+  dt { font-size: var(--t-kucuk); opacity: .8; }
+  dd { overflow-wrap: anywhere; }
+  .yok { opacity: .8; font-style: italic; }
+  .tam { gap: 0; }
+  .tam div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--cizgi); align-items: baseline; }
+  .tam dt { opacity: 1; color: var(--toprak); }
+</style>

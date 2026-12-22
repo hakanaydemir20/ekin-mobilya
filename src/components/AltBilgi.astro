@@ -1,0 +1,52 @@
+---
+import { yol } from '../yol';
+import { menu, site } from '../data/site';
+import { hizmetler } from '../data/hizmetler';
+import { projeler } from '../data/projeler';
+import Logo from './Logo.astro';
+import IletisimBilgileri from './IletisimBilgileri.astro';
+---
+<footer class="koyu">
+  <div class="kap">
+    <div class="marka">
+      <Logo />
+      <p>Doğadan ilham alır, ustalıkla yaşam alanlarına dönüştürür.</p>
+    </div>
+    <nav aria-label="Alt menü">
+      <h2>Sayfalar</h2>
+      <ul>{menu.map((m) => <li><a href={yol(m.href)}>{m.ad}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Hizmetler">
+      <h2>Hizmetler</h2>
+      <ul>{hizmetler.map((h) => <li><a href={yol(`/hizmetlerimiz/${h.slug}/`)}>{h.ad}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>İletişim</h2>
+      <IletisimBilgileri />
+      <ul class="sosyal" aria-label="Sosyal medya">
+        {site.sosyal.map((s) => <li>{s.url ? <a href={s.url} rel="noopener" target="_blank">{s.ad}</a> : <span title="Hesap bağlantısı eklenecek">{s.ad} (eklenecek)</span>}</li>)}
+      </ul>
+    </div>
+    <div class="dip">
+      <p>© {new Date().getFullYear()} {site.ad}</p>
+      {projeler.some((p) => p.demo) && <p>Sitedeki fotoğraflar tasarım yönünü göstermek için kullanılan demo görsellerdir; Ekin Mobilya’nın gerçek projeleri değildir.</p>}
+    </div>
+  </div>
+</footer>
+<style>
+  footer { background: var(--yosun); color: var(--zemin); padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; --logo-renk: var(--mese); }
+  .kap { display: grid; gap: 2.75rem var(--ara); }
+  .marka p { font: 400 var(--t-3)/1.35 var(--serif); max-width: 20rem; margin-top: 1.5rem; }
+  h2 { font: 600 .95rem/1.4 var(--sans); letter-spacing: 0; color: var(--mese); margin-bottom: .9rem; }
+  footer :global(a) { text-decoration-color: transparent; text-underline-offset: .3em; text-decoration-thickness: 1px; transition: text-decoration-color .2s; }
+  footer :global(a:hover) { text-decoration-color: currentColor; }
+  nav li a { display: inline-block; padding-block: .3rem; line-height: 1.5; }
+  .sosyal { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: 1.4rem; font-size: var(--t-kucuk); }
+  .sosyal span { opacity: .8; }
+  .dip { display: grid; gap: .6rem 2rem; padding-top: 1.75rem; border-top: 1px solid color-mix(in srgb, var(--mese) 35%, transparent); font-size: var(--t-kucuk); line-height: 1.55; }
+  @media (min-width: 40rem) { .kap { grid-template-columns: 1fr 1fr; } .dip { grid-column: 1 / -1; } }
+  @media (min-width: 66rem) {
+    .kap { grid-template-columns: 4fr 2fr 3.4fr 3fr; }
+    .dip { grid-template-columns: 1fr auto; margin-top: 1.5rem; }
+  }
+</style>

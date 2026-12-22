@@ -1,0 +1,21 @@
+---
+import { yol } from '../yol';
+import type { Proje } from '../data/projeler';
+import Gorsel from './Gorsel.astro';
+interface Props { proje: Proje; oran?: string; sizes?: string; seviye?: 'h2' | 'h3' }
+const { proje, oran = '4 / 5', sizes = '(min-width: 48rem) 50vw, 100vw', seviye: Baslik = 'h3' } = Astro.props;
+---
+<a class="proje" href={yol(`/projelerimiz/${proje.slug}/`)}>
+  <Gorsel gorsel={proje.kapak} {oran} {sizes} />
+  <div class="alt">
+    <Baslik>{proje.ad}</Baslik>
+    <span class="bag" aria-hidden="true">Projeyi İncele</span>
+    <p>{proje.kategori}{proje.demo && ' · Demo çalışma'}</p>
+  </div>
+</a>
+<style>
+  .proje { display: block; text-decoration: none; }
+  .alt { display: grid; grid-template-columns: 1fr auto; column-gap: 1.25rem; align-items: baseline; padding-top: .9rem; }
+  p { color: var(--toprak); font-size: .95rem; grid-column: 1 / -1; }
+  .bag { padding-block: 0; font-size: .9rem; }
+</style>
