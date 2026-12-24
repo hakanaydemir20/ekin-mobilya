@@ -31,7 +31,7 @@ export const site = {
   ad: 'Ekin Mobilya',
   slogan: 'Doğanın izinde, ustalığın dokunuşuyla.',
   aciklama:
-    'Ekin Mobilya; mekânınıza ve ihtiyaçlarınıza özel mobilya, dolap, mutfak ve ahşap uygulamaları tasarlar, üretir ve hayata geçirir.',
+    'Ekin Mobilya; Ankara\'da ev, iş yeri ve ofisler için özel ölçü mobilya, gömme dolap, mutfak dolabı ve ahşap uygulamaları tasarlar ve üretir. Mobilya yenileme ve piyano revizyonu da yapar.',
   /** Yayın adresi (örn. 'https://...'). Kanonik adres ve paylaşım görseli için gereklidir. */
   url: '' as string,
   /** Form gönderim adresi. null iken form açıkça demo bildirimi gösterir, hiçbir yere veri yollamaz. */

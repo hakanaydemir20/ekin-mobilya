@@ -5,6 +5,8 @@ import Gorsel from '../components/Gorsel.astro';
 import ProjeKarti from '../components/ProjeKarti.astro';
 import Surec from '../components/Surec.astro';
 import Cagri from '../components/Cagri.astro';
+import Sss from '../components/Sss.astro';
+import { anaSss } from '../data/sss';
 import { gorseller as g } from '../data/gorseller';
 import { hizmetler } from '../data/hizmetler';
 import { projeler } from '../data/projeler';
@@ -21,8 +23,9 @@ const duzen = [
 <Sayfa>
   <section class="hero">
     <div class="yazi">
-      <h1>Doğanın izinde, ustalığın dokunuşuyla.</h1>
-      <p class="giris">Mekânınıza ve ihtiyaçlarınıza özel tasarlanan mobilyalar ve ahşap çözümler.</p>
+      <h1 class="ust">Ankara’da özel ölçü ve özel yapım mobilya</h1>
+      <p class="slogan">Doğanın izinde, ustalığın dokunuşuyla.</p>
+      <p class="giris">Ev, iş yeri ve ofisiniz için ölçüye göre tasarlanıp üretilen özel yapım mobilyalar ve ahşap çözümler.</p>
       <div class="eylem">
         <a class="dugme" href={yol("/projelerimiz/")}>Projelerimizi Keşfedin</a>
         <a class="bag" href={yol("/iletisim/")}>Projenizi Anlatın</a>
@@ -35,7 +38,7 @@ const duzen = [
     <div class="kap">
       <h2>Her mekânın bir hikâyesi, her ahşabın kendine özgü bir karakteri vardır.</h2>
       <div class="metin">
-        <p class="giris">Doğal malzemelerin karakterini, tasarımın inceliği ve usta işçiliğiyle buluşturuyoruz. Her projeyi kendi ihtiyaçlarına göre ele alıyor; tasarımdan üretime, son dokunuşa kadar özenle hayata geçiriyoruz.</p>
+        <p class="giris">Doğal malzemelerin karakterini, tasarımın inceliği ve usta işçiliğiyle buluşturuyoruz. Ankara’da her projeyi kendi ihtiyaçlarına göre ele alıyor; tasarımdan üretime, son dokunuşa kadar özenle hayata geçiriyoruz.</p>
         <a class="bag" href={yol("/hakkimizda/")}>Yaklaşımımızı tanıyın</a>
       </div>
     </div>
@@ -85,6 +88,7 @@ const duzen = [
   </section>
 
   <Surec />
+  <Sss sorular={anaSss} baslik="Özel ölçü mobilya hakkında sık sorulanlar" />
   <Cagri />
 </Sayfa>
 
@@ -92,8 +96,9 @@ const duzen = [
   /* Hero */
   .hero { display: grid; }
   .hero .yazi { padding: 2.25rem var(--kenar) 3.5rem; display: grid; gap: 1.4rem; align-content: end; }
-  .hero h1 { font-size: var(--t-dev); line-height: 1.02; letter-spacing: -.028em; }
+  .hero .slogan { font-family: var(--serif); font-size: var(--t-dev); line-height: 1.02; letter-spacing: -.028em; }
   .hero .giris { max-width: 27rem; }
+  .hero .ust { font: 600 .8rem/1.4 var(--sans, inherit); letter-spacing: .14em; text-transform: uppercase; color: var(--toprak); }
   .eylem { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: .6rem; }
   .hero :global(.foto) { order: -1; height: 44svh; min-height: 17rem; border-radius: 0 0 0 var(--kose-buyuk); }
   @media (min-width: 56rem) {

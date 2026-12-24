@@ -10,6 +10,11 @@ export type Hizmet = {
   dusunulenler: { baslik: string; metin: string }[];
   gorsel: Gorsel;
   detay: Gorsel;
+  /** Arama motorları için sayfa başlığı ve açıklaması (boşsa ad/özet kullanılır). */
+  seoBaslik?: string;
+  seoAciklama?: string;
+  /** Sık sorulan sorular: sayfada görünür ve FAQPage yapısal verisi olarak eklenir. */
+  sss?: { soru: string; cevap: string }[];
 };
 
 export const hizmetler: Hizmet[] = [
@@ -30,6 +35,13 @@ export const hizmetler: Hizmet[] = [
     ],
     gorsel: gorseller.acikKonsol,
     detay: gorseller.konsolRaf,
+    seoBaslik: 'Ankara Özel Ölçü ve Özel Yapım Mobilya',
+    seoAciklama: 'Ankara\'da özel ölçü mobilya: konsol, masa, TV ünitesi, kitaplık ve yatak odası mobilyaları mekânınıza göre tasarlanır ve atölyede üretilir.',
+    sss: [
+      { soru: 'Özel yapım mobilya nedir?', cevap: 'Özel yapım (özel ölçü) mobilya; ölçüsü, malzemesi ve iç düzeni hazır katalogdan değil, mekânın ölçüsü ve kullanıcının ihtiyacına göre belirlenip tek tek üretilen mobilyadır.' },
+      { soru: 'Ankara\'da özel ölçü mobilya yaptırmak için süreç nasıl işler?', cevap: 'Ekin Mobilya\'da süreç tanışma ve yerinde ölçü ile başlar; ardından tasarım ve malzeme seçimi, atölyede üretim ve montaj gelir. Her aşama müşteriyle birlikte netleştirilir.' },
+      { soru: 'Özel yapım mobilyada hangi ahşaplar kullanılır?', cevap: 'Meşe, ceviz gibi masif ahşaplar ile kaplamalı paneller kullanılır. Seçim; kullanım yeri, bütçe ve istenen görünüme göre numune üzerinden birlikte yapılır.' },
+    ],
   },
   {
     slug: 'ozel-dolap-ve-depolama',
@@ -48,6 +60,8 @@ export const hizmetler: Hizmet[] = [
     ],
     gorsel: gorseller.hasirGardirop,
     detay: gorseller.hasirKapak,
+    seoBaslik: 'Ankara Özel Ölçü Dolap ve Gardırop',
+    seoAciklama: 'Ankara\'da özel ölçü gömme dolap, gardırop, giyinme odası ve vestiyer. Eğimli tavan ve niş gibi zor alanlar için yerinde ölçüyle tasarım.',
   },
   {
     slug: 'mutfak-ve-ic-mekan',
@@ -66,6 +80,8 @@ export const hizmetler: Hizmet[] = [
     ],
     gorsel: gorseller.cevizMutfak,
     detay: gorseller.cevizKapaklar,
+    seoBaslik: 'Ankara Özel Ölçü Mutfak Dolabı ve Ahşap Uygulamaları',
+    seoAciklama: 'Ankara\'da özel ölçü mutfak dolabı, mutfak adası, boy dolap ve ahşap duvar kaplaması. Günlük kullanıma göre planlanan ahşap mutfaklar.',
   },
   {
     slug: 'renovasyon-ve-ahsap-yenileme',
@@ -82,6 +98,8 @@ export const hizmetler: Hizmet[] = [
       { baslik: 'Karakter', metin: 'Korunması gereken izler, renk ve formlar.' },
       { baslik: 'Koruma', metin: 'Kullanım yerine uygun yağ, cila veya boya seçimi.' },
     ],
+    seoBaslik: 'Ankara Mobilya Yenileme ve Ahşap Restorasyon',
+    seoAciklama: 'Ankara\'da masa, sandalye, dolap ve ahşap kapı yenileme. Sağlam ahşabı onarıp yüzeyini yeniliyoruz.',
     gorsel: gorseller.yuzeyBakimi,
     detay: gorseller.damar,
   },
@@ -102,5 +120,31 @@ export const hizmetler: Hizmet[] = [
     ],
     gorsel: gorseller.oyma,
     detay: gorseller.klasikKulp,
+  },
+  {
+    slug: 'ozel-piyano-revizyonu-ve-onarimi',
+    ad: 'Özel Piyano Revizyonu ve Onarımı',
+    ozet: 'Duvar ve kuyruklu piyanolarda gövde onarımı, ahşap yüzey yenileme, kasa ve mekanizma revizyonu.',
+    giris: 'Bir piyano hem müzik aleti hem de evin en değerli ahşap mobilyasıdır.',
+    metin: [
+      'Ankara\'da piyano revizyonu ve onarımı için gelen her aleti önce yerinde inceleriz: kasada çatlak, ayrılmış birleşim, kabarmış kaplama ya da yıpranmış cila var mı? Mekanizmanın ve tuşların durumunu da bu ilk değerlendirmede not ederiz.',
+      'Gövde ve kasa onarımında, kaplama yenilemede ve klasik oyma ya da profil detaylarının tamamlanmasında atölyemizin ahşap işçiliğini kullanırız. Piyanonun özgün karakterini, rengini ve yaşını silmeden ilerlemeye özen gösteririz.',
+    ],
+    ornekler: ['Duvar piyanosu revizyonu', 'Kuyruklu piyano kasa onarımı', 'Piyano cila ve yüzey yenileme', 'Kapak, menteşe ve pedal aksamı onarımı', 'Klasik oyma ve profil tamamlama', 'Piyano taburesi yenileme'],
+    dusunulenler: [
+      { baslik: 'Gövde', metin: 'Kasa, kapak ve ayaklardaki çatlak, gevşeme ve kaplama kabarmaları.' },
+      { baslik: 'Yüzey', metin: 'Özgün cilaya uygun yenileme: parlak, mat ya da yağ bitişi.' },
+      { baslik: 'Mekanizma', metin: 'Tuş, çekiç ve pedal aksamının çalışırlığı; gerektiğinde akort ustasıyla birlikte.' },
+    ],
+    gorsel: gorseller.piyanoKlasik,
+    detay: gorseller.piyanoMekanizma,
+    seoBaslik: 'Ankara Piyano Revizyonu ve Onarımı',
+    seoAciklama: 'Ankara\'da duvar ve kuyruklu piyano revizyonu, kasa onarımı, cila ve ahşap yüzey yenileme. Ekin Mobilya ile piyanonuzun özgün karakterini koruyarak yenileyin.',
+    sss: [
+      { soru: 'Ankara\'da piyano revizyonu yapıyor musunuz?', cevap: 'Evet. Ekin Mobilya, Ankara\'da duvar ve kuyruklu piyanolar için kasa onarımı, ahşap yüzey ve cila yenileme ile kapak, menteşe ve pedal aksamı onarımı yapar.' },
+      { soru: 'Piyano revizyonu neleri kapsar?', cevap: 'Gövde ve kasa onarımı, kabarmış kaplamanın düzeltilmesi, cilanın yenilenmesi, eksik oyma ve profil detaylarının tamamlanması ile mekanizmanın çalışırlık kontrolü. Kapsam, aletin ilk incelemedeki durumuna göre belirlenir.' },
+      { soru: 'Eski bir piyanoyu onarmaya değer mi?', cevap: 'Çoğu zaman evet; özellikle masif ahşap kasalı, sağlam iskeletli eski piyanolar onarımla uzun yıllar kullanılabilir. Onarımın anlamlı olmadığı durumda bunu da açıkça söyleriz.' },
+      { soru: 'Piyano akordu da yapıyor musunuz?', cevap: 'Akort ve ses ayarı uzmanlık gerektiren ayrı bir iştir. Gerektiğinde revizyonu bir akort ustasıyla birlikte planlarız.' },
+    ],
   },
 ];

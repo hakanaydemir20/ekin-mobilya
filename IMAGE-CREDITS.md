@@ -23,6 +23,8 @@ Not: `project-oak-interior.jpg` brifte "doğal meşe" olarak geçse de fotoğraf
 | `project-cane-wardrobe.jpg` | Inna Sidelnik | <https://unsplash.com/photos/a-room-with-two-chairs-and-a-cabinet-BByFh2Mc-t0> |
 | `project-light-sideboard.jpg` | Aleksandra Dementeva | <https://unsplash.com/photos/modern-wooden-sideboard-with-shelves-and-decor-OufPLukHBoE> |
 | `project-classic-cabinet.jpg` | Jiwoo Park | <https://unsplash.com/photos/brown-wooden-drawer-beside-white-wall-Nv4HFqf0cbk> |
+| `service-piano-upright.jpg` | Tania Mirón | <https://unsplash.com/photos/Xr9rHbY43Po> |
+| `detail-piano-action.jpg` | DDP | <https://unsplash.com/photos/xIFUaQlLmH0> |
 | `service-restoration.jpg` | Paulina Herpel | <https://unsplash.com/photos/a-person-wiping-up-a-piece-of-wood-uIjytgNbjgE> |
 | `service-carving.jpg` | Dominik Scythe | <https://unsplash.com/photos/person-using-chisel-while-curving-wood-3cIvvzjE6Lk> |
 | `craft-marking.jpg` | Craft Kitties | <https://unsplash.com/photos/person-marking-wooden-board-with-pencil-GfYA6q5ESLI> |

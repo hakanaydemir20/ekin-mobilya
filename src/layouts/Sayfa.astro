@@ -5,13 +5,36 @@ import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import { site } from '../data/site';
 import { gorseller, type Gorsel } from '../data/gorseller';
+import { hizmetler } from '../data/hizmetler';
 import Baslik from '../components/Baslik.astro';
 import AltBilgi from '../components/AltBilgi.astro';
 
 interface Props { baslik?: string; aciklama?: string; paylasim?: Gorsel; dizinleme?: boolean }
 const { baslik, aciklama = site.aciklama, paylasim = gorseller.hero, dizinleme = true } = Astro.props;
-const tamBaslik = baslik ? `${baslik} | ${site.ad}` : `${site.ad} | Özel Tasarım Mobilya ve Ahşap Uygulamaları`;
+const tamBaslik = baslik ? `${baslik} | ${site.ad}` : `${site.ad} | Ankara Özel Ölçü ve Özel Yapım Mobilya`;
 const mutlak = (y: string) => (Astro.site ? new URL(y, Astro.site).href : y);
+const kok = mutlak(yol('/'));
+const { telefon, eposta, adres } = site.iletisim;
+// Yerel işletme yapısal verisi: yalnızca doğrulanmış bilgiler; boş alanlar eklenmez.
+const isletme = {
+  '@context': 'https://schema.org',
+  '@type': 'FurnitureStore',
+  '@id': kok + '#isletme',
+  name: site.ad,
+  description: site.aciklama,
+  url: kok,
+  image: mutlak(yol(gorseller.hero.src)),
+  areaServed: { '@type': 'City', name: 'Ankara' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR', ...(adres ? { streetAddress: adres } : {}) },
+  ...(telefon ? { telephone: telefon } : {}),
+  ...(eposta ? { email: eposta } : {}),
+  knowsAbout: ['Özel ölçü mobilya', 'Özel yapım mobilya', 'Gömme dolap', 'Mutfak dolabı', 'Ofis mobilyası', 'Mobilya yenileme', 'Piyano revizyonu ve onarımı'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Hizmetler',
+    itemListElement: hizmetler.map((h) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h.seoBaslik ?? h.ad, description: h.ozet, areaServed: 'Ankara', url: mutlak(yol(`/hizmetlerimiz/${h.slug}/`)) } })),
+  },
+};
 ---
 <!doctype html>
 <html lang="tr">
@@ -32,6 +55,8 @@ const mutlak = (y: string) => (Astro.site ? new URL(y, Astro.site).href : y);
     {Astro.site && <meta property="og:url" content={mutlak(Astro.url.pathname)} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F5F2EA" />
+    <script type="application/ld+json" set:html={JSON.stringify(isletme)} />
+    <link rel="sitemap" href={yol("/sitemap.xml")} />
     <link rel="icon" href={yol("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>

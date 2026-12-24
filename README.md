@@ -57,3 +57,10 @@ Form şu an **demo modundadır**: hiçbir yere veri göndermez ve bunu kullanıc
 - [ ] Demo fotoğraf ve projeleri gerçekleriyle değiştirin (kaynaklar: `IMAGE-CREDITS.md`)
 - [ ] Hizmet ve Hakkımızda metinlerini firmayla doğrulayın; brifteki çerçeveye göre yazılmış taslaklardır
 - [ ] Formu bağlayın, KVKK metnini ekleyin
+
+## SEO ve yapay zekâ görünürlüğü
+
+- Başlık ve açıklamalar "Ankara özel ölçü / özel yapım mobilya" odaklıdır; hizmete özel başlıklar `src/data/hizmetler.ts` içindeki `seoBaslik` / `seoAciklama` alanlarındadır.
+- Her sayfada `FurnitureStore` (yerel işletme) yapısal verisi; ana sayfa ve hizmet sayfalarında `FAQPage` soru-cevapları (`src/data/sss.ts`, `hizmetler.ts` → `sss`).
+- `sitemap.xml`, `robots.txt` (tüm botlara açık) ve yapay zekâ asistanları için `llms.txt` otomatik üretilir.
+- En büyük etki için: gerçek adres/telefonu `site.ts`'e girin, Google İşletme Profili açın, siteyi Google Search Console'a ekleyip `sitemap.xml`'i gönderin.

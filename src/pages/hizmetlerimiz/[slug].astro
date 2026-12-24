@@ -4,6 +4,7 @@ import Sayfa from '../../layouts/Sayfa.astro';
 import Gorsel from '../../components/Gorsel.astro';
 import ProjeKarti from '../../components/ProjeKarti.astro';
 import Cagri from '../../components/Cagri.astro';
+import Sss from '../../components/Sss.astro';
 import { hizmetler } from '../../data/hizmetler';
 import { projeler } from '../../data/projeler';
 
@@ -12,7 +13,7 @@ const { h } = Astro.props;
 const ilgili = projeler.filter((p) => p.hizmet === h.slug).slice(0, 2);
 const digerleri = hizmetler.filter((x) => x.slug !== h.slug);
 ---
-<Sayfa baslik={h.ad} aciklama={h.ozet} paylasim={h.gorsel}>
+<Sayfa baslik={h.seoBaslik ?? h.ad} aciklama={h.seoAciklama ?? h.ozet} paylasim={h.gorsel}>
   <section class="bas">
     <div class="yazi">
       <a class="bag geri" href={yol("/hizmetlerimiz/")}>Hizmetlerimiz</a>
@@ -46,6 +47,8 @@ const digerleri = hizmetler.filter((x) => x.slug !== h.slug);
       <div class="ilgili">{ilgili.map((p) => <ProjeKarti proje={p} oran="4 / 3" />)}</div>
     </div></section>
   )}
+
+  {h.sss && <Sss sorular={h.sss} />}
 
   <nav class="bolum diger" aria-label="Diğer hizmetler"><div class="kap">
     <h2>Diğer hizmetlerimiz</h2>

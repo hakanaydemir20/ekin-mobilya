@@ -28,6 +28,10 @@ export const gorseller = {
   olcuAlma: demo('craft-marking', 'Ahşap parça üzerine kurşun kalemle ölçü işaretleyen eller'),
   rende: demo('craft-plane', 'Talaşların arasında klasik el rendesi'),
 
+  // Piyano revizyonu ve onarımı
+  piyanoKlasik: demo('service-piano-upright', 'Oyma panolu, sütunlu klasik meşe duvar piyanosu', '50% 70%'),
+  piyanoMekanizma: demo('detail-piano-action', 'Kapağı açılmış piyanonun keçeli çekiçleri ve ahşap mekanizması', '55% 50%'),
+
   // Yakın plan detaylar
   gommeKulp: demo('detail-edge-pull', 'Ahşap çekmece alnına açılmış gömme kulp ve belirgin damarlar'),
   birlesim: demo('detail-joint', 'Birbirine geçen masif ahşap parçaların birleşim noktası'),
